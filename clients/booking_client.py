@@ -23,4 +23,10 @@ class Booking:
         headers = {"Cookie": f"token={token}", "Content-Type": "application/json"}
         return self.api.put(f"/booking/{booking_id}", headers=headers, data=payload)
 
-    
+    def partial_update_booking(self, booking_id: int, token: str, payload: dict) -> ApiResponse:
+        headers = {"Cookie": f"token={token}", "Content-Type": "application/json"}
+        return self.api.patch(f"/booking/{booking_id}", headers=headers, data=payload)
+
+    def delete_booking(self, booking_id:int, token:str) -> APIResponse:
+        headers = {"Cookie": f"token={token}", "Content-Type": "application/json"}
+        return self.api.delete(f"/booking/{booking_id}", headers=headers)

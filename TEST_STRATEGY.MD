@@ -22,6 +22,10 @@
 * **Checks:** `assert r.status == 200` using an authenticated `token` and an isolated `created_booking` fixture.
 * **Rationale:** Validates authenticated resource replacement without mutating shared server records.
 
+### `DELETE /booking/{id}` — Delete Booking
+* **Checks:** `assert r.status == 201` using an authenticated `token` and an isolated `created_booking` fixture.
+* **Rationale:** Validates authenticated resource deletion (Restful-Booker returns `201 Created` on successful delete) without affecting shared records.
+
 ---
 
 ## 2. Architecture & Design Decisions

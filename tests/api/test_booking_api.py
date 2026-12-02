@@ -40,3 +40,8 @@ def test_update_booking(booking_client, booking_payload, token, created_booking)
     assert r.status == 200
     body = r.json()
     assert body["totalprice"] == updated_payload["totalprice"]
+
+def test_delete_booking(booking_client, token, created_booking):
+    r = booking_client.delete_booking(booking_id=created_booking, token=token)
+    assert r.status == 201
+
