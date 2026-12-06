@@ -18,7 +18,15 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - run: pytest -v
+      - run: pytest -v --html=report.html --self-contained-html
         env:
           API_USER: ${{ secrets.API_USER }}
           API_PASSWORD: ${{ secrets.API_PASSWORD }}
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: html-report
+          path: report.html
+          retention-days: 14
+          if-no-files-found: ignore

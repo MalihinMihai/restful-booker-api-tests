@@ -29,12 +29,20 @@ source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
 # 3. Configure environment variables
-cp .env.example .env 
+cp .env.example .env
+```
+
+Update `.env` with your credentials:
+
+```env
+API_URL=https://restful-booker.herokuapp.com
+API_USER=admin
+API_PASSWORD=password123
 ```
 
 ---
 
-## Running Tests
+## Running Tests & Generating Reports
 
 * **Run all tests (standard):**
   ```bash
@@ -42,11 +50,21 @@ cp .env.example .env
   ```
 * **Run with verbose output and print statements (`-s`):**
   ```bash
-  pytest -s
+  pytest -v -s
   ```
+* **Generate a self-contained HTML test report:**
+  ```bash
+  pytest -v --html=report.html --self-contained-html
+  ```
+
+---
+
+## Test Report
+
+![Restful-Booker API Test Report](docs/test-report.png)
 
 ---
 
 ## Test Strategy Summary
 
-For a complete breakdown of endpoints, validation criteria, check out the [TEST_STRATEGY.md](TEST_STRATEGY.md) file.
+For a complete breakdown of endpoints and validation criteria, check out [TEST_STRATEGY.MD](TEST_STRATEGY.MD).
