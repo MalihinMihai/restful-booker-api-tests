@@ -34,10 +34,13 @@ def booking_client(api) -> Booking:
 
 
 @pytest.fixture
-def created_booking(booking_client, booking_payload):
+def created_booking(booking_client, booking_payload, token):
     booking = booking_client.create_booking(booking_payload)
     booking_id = booking.json()["bookingid"]
     yield booking_id
+    #Teardown: delete the booking after the test
+    booking_client.delete_booking(booking_id=booking_id, token=token)
+
 
 
 @pytest.fixture
@@ -49,4 +52,9 @@ def booking_payload() -> dict:
         "depositpaid": True,
         "bookingdates": {"checkin": "2026-12-01", "checkout": "2026-12-05"},
         "additionalneeds": "Breakfast",
+    }
+def updated_booking_payload() -> dict:
+    return {
+        "firstname": "Ana",
+        "lastname": "Popescu",
     }
