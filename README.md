@@ -11,7 +11,7 @@ restful-booker-api-tests/
 ├── clients/          # Dedicated API clients handling HTTP requests (Payloads & Transport)
 ├── tests/api/        # Test cases, assertions, and test fixtures (conftest.py)
 ├── .github/workflows # CI/CD automation pipeline (GitHub Actions)
-└── TEST_STRATEGY.md  # Detailed test coverage, design decisions, and risk matrix
+└── TEST_STRATEGY.MD  # Detailed test coverage, design decisions, and risk matrix
 ```
 
 ---

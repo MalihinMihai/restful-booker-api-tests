@@ -11,8 +11,8 @@
 * **Rationale:** Validates endpoint availability.
 
 ### `GET /booking/{id}` — Read Booking
-* **Checks:** `assert r.status == 200` and response type is `dict` (parametrized across IDs `1, 2, 3`).
-* **Known Risk & Planned Improvement:** Public DB resets every ~10 minutes, making hardcoded IDs prone to flakiness. Planned migration to the dynamic `created_booking` fixture for full test isolation.
+* **Checks:** `assert r.status == 200`, response type is `dict`, and `firstname`/`lastname` match the dynamically created booking (`created_booking` fixture).
+* **Rationale:** Eliminates flakiness from shared public DB resets by isolating reads to a booking created and cleaned up per test.
 
 ### `POST /booking` — Create Booking
 * **Checks:** `assert r.status == 200` and `body["booking"]["firstname"]` matches the sent payload.

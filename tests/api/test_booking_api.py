@@ -12,13 +12,14 @@ def test_get_bookings(booking_client):
     assert isinstance(r.json(), list)
 
 
-@pytest.mark.parametrize("booking_id", [1, 2, 3])
-def test_get_booking_id(booking_client,booking_id):
-    r = booking_client.get_booking_id(booking_id)
+def test_get_booking_id(booking_client, booking_payload, created_booking):
+    r = booking_client.get_booking_id(created_booking)
 
-    print(r.json())
     assert r.status == 200
-    assert isinstance(r.json(), dict)
+    body = r.json()
+    assert isinstance(body, dict)
+    assert body["firstname"] == booking_payload["firstname"]
+    assert body["lastname"] == booking_payload["lastname"]
 
 def test_create_booking(booking_client,booking_payload):
 
